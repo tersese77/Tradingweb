@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMC & Fundamental Trading Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Navbar Navigation -->
+    <nav class="flex border-b border-gray-800 p-4 gap-4 bg-gray-950">
+        <button class="px-4 py-2 bg-blue-600 rounded-lg font-semibold">1. SMC & Technical</button>
+        <button class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg">2. News Fundamental</button>
+        <button class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg">3. Entry & Risk Calculator</button>
+    </nav>
+
+    <!-- Content Container -->
+    <main class="p-6">
+        <div id="dashboard-1" class="space-y-4">
+            <h1 class="text-2xl font-bold text-blue-400">Dashboard 1: Smart Money Concepts & Levels</h1>
+            <div id="chart" class="w-full h-[500px] bg-gray-950 rounded-xl border border-gray-800"></div>
+        </div>
+    </main>
+
+    <script>
+        // Inisialisasi Chart TradingView Lightweight
+        const chartContainer = document.getElementById('chart');
+        const chart = LightweightCharts.createChart(chartContainer, {
+            layout: { backgroundColor: '#030712', textColor: '#d1d5db' },
+            grid: { vertLines: { color: '#1f2937' }, horzLines: { color: '#1f2937' } }
+        });
+        const candleSeries = chart.addCandlestickSeries();
+    </script>
+</body>
+</html>
